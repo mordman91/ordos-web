@@ -5,9 +5,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { fname, lname, phone, address, notes, date, time, services } = req.body;
+  const { fname, lname, phone, address, notes, week, services } = req.body;
 
-  if (!fname || !phone || !address || !date || !time || !services) {
+  if (!fname || !phone || !address || !week || !services) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
@@ -27,8 +27,7 @@ module.exports = async function handler(req, res) {
           <tr><td style="padding:8px 0;color:#666;width:120px">Name</td><td style="padding:8px 0;font-weight:600">${fname} ${lname}</td></tr>
           <tr><td style="padding:8px 0;color:#666">Phone</td><td style="padding:8px 0"><a href="tel:${phone}">${phone}</a></td></tr>
           <tr><td style="padding:8px 0;color:#666">Address</td><td style="padding:8px 0">${address}</td></tr>
-          <tr><td style="padding:8px 0;color:#666">Date</td><td style="padding:8px 0">${date}</td></tr>
-          <tr><td style="padding:8px 0;color:#666">Time</td><td style="padding:8px 0">${time}</td></tr>
+          <tr><td style="padding:8px 0;color:#666">Preferred Week</td><td style="padding:8px 0">${week}</td></tr>
           <tr><td style="padding:8px 0;color:#666">Services</td><td style="padding:8px 0">${services}</td></tr>
           ${notes ? `<tr><td style="padding:8px 0;color:#666;vertical-align:top">Notes</td><td style="padding:8px 0">${notes}</td></tr>` : ''}
         </table>

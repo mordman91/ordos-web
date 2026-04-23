@@ -409,83 +409,35 @@
   .schedule-section .section-subtitle { color: rgba(255,255,255,0.55); }
   .schedule-section .section-label { }
 
-  .schedule-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; margin-top: 56px; }
+  .schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
 
-  /* Calendar */
-  .calendar-box {
+  /* Week Picker */
+  .week-picker-box {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(200,168,75,0.2);
     border-radius: 12px; padding: 32px;
   }
-  .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-  .cal-month {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px; font-weight: 700; color: #fff;
+  .week-picker-title {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
   }
-  .cal-nav { display: flex; gap: 4px; }
-  .cal-btn {
-    width: 32px; height: 32px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 6px; color: rgba(255,255,255,0.6);
-    cursor: pointer; font-size: 14px;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
-  }
-  .cal-btn:hover { background: rgba(200,168,75,0.15); border-color: var(--gold); color: var(--gold); }
-  .cal-days-header {
-    display: grid; grid-template-columns: repeat(7, 1fr);
-    gap: 2px; margin-bottom: 8px;
-  }
-  .cal-day-name {
-    text-align: center; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    color: rgba(255,255,255,0.3); padding: 4px;
-  }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-  .cal-cell {
-    aspect-ratio: 1;
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 400;
-    cursor: default; transition: all 0.2s;
-  }
-  .cal-cell.empty { }
-  .cal-cell.disabled { color: rgba(255,255,255,0.2); cursor: not-allowed; }
-  .cal-cell.available {
-    color: rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.05);
-    cursor: pointer;
-  }
-  .cal-cell.available:hover { background: rgba(200,168,75,0.2); color: var(--gold); }
-  .cal-cell.selected-day { background: var(--gold); color: var(--dark); font-weight: 700; }
-  .cal-cell.past { color: rgba(255,255,255,0.15); cursor: not-allowed; }
-
-  /* Time slots */
-  .time-box {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(200,168,75,0.2);
-    border-radius: 12px; padding: 32px;
-    display: flex; flex-direction: column;
-  }
-  .time-title { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
-  .time-slots { display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .time-slot {
+  .week-list { display: flex; flex-direction: column; gap: 10px; }
+  .week-option {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 18px; border-radius: 8px;
+    padding: 16px 20px; border-radius: 8px;
     border: 1px solid rgba(255,255,255,0.1);
     background: rgba(255,255,255,0.03);
     cursor: pointer; transition: all 0.2s;
   }
-  .time-slot:hover { border-color: rgba(200,168,75,0.4); background: rgba(200,168,75,0.05); }
-  .time-slot.selected { background: rgba(200,168,75,0.12); border-color: var(--gold); }
-  .time-slot.booked { opacity: 0.35; cursor: not-allowed; }
-  .slot-time { font-size: 15px; font-weight: 500; color: #fff; }
-  .slot-status {
+  .week-option:hover { border-color: rgba(200,168,75,0.4); background: rgba(200,168,75,0.05); }
+  .week-option.selected { background: rgba(200,168,75,0.12); border-color: var(--gold); }
+  .week-label { font-size: 15px; font-weight: 500; color: #fff; }
+  .week-option.selected .week-label { color: var(--gold); }
+  .week-badge {
     font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase;
+    text-transform: uppercase; color: #7EC8A0;
   }
-  .slot-status.open { color: #7EC8A0; }
-  .slot-status.booked-s { color: rgba(255,255,255,0.25); }
 
   /* Booking form */
   .booking-form { margin-top: 24px; }
@@ -946,45 +898,22 @@
 <section class="schedule-section" id="schedule">
   <div class="section-inner">
     <div class="section-label">Ready to book?</div>
-    <h2 class="section-title" style="color:#fff;">Pick a day. We'll handle the rest.</h2>
-    <p class="section-subtitle">Choose a date and time window that works for you. We show up on time, do the work, and you pay after we're done.</p>
+    <h2 class="section-title" style="color:#fff;">Pick a week. We'll handle the rest.</h2>
+    <p class="section-subtitle">Select the week that works best for you. We'll reach out to confirm the exact day and time — no guessing, no waiting around.</p>
 
     <div class="schedule-grid">
       <div>
-        <div class="calendar-box">
-          <div class="cal-header">
-            <div class="cal-month" id="calMonth">April 2025</div>
-            <div class="cal-nav">
-              <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
-              <button class="cal-btn" onclick="changeMonth(1)">›</button>
-            </div>
-          </div>
-          <div class="cal-days-header">
-            <div class="cal-day-name">Su</div>
-            <div class="cal-day-name">Mo</div>
-            <div class="cal-day-name">Tu</div>
-            <div class="cal-day-name">We</div>
-            <div class="cal-day-name">Th</div>
-            <div class="cal-day-name">Fr</div>
-            <div class="cal-day-name">Sa</div>
-          </div>
-          <div class="cal-grid" id="calGrid"></div>
+        <div class="week-picker-box">
+          <div class="week-picker-title">Select a week</div>
+          <div class="week-list" id="weekList"></div>
         </div>
 
         <div style="margin-top:16px;padding:14px 18px;background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.2);border-radius:8px;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">
-          ✦ Available days: <strong style="color:rgba(255,255,255,0.75)">Tuesday, Wednesday, Thursday, Saturday</strong><br>
-          Sundays, Mondays & Fridays unavailable
+          ✦ After you request service, we'll call or text to confirm the exact day and time that works for both of us.
         </div>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
-        <div class="time-box">
-          <div class="time-title" id="timeTitle">Select a date to see available times</div>
-          <div class="time-slots" id="timeSlots">
-            <div style="text-align:center;padding:32px 0;color:rgba(255,255,255,0.25);font-size:14px;">← Choose a date first</div>
-          </div>
-        </div>
-
         <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(200,168,75,0.2);border-radius:12px;padding:28px;">
           <div class="time-title" style="margin-bottom:16px;">Your Details</div>
           <div class="form-note">
@@ -1013,7 +942,7 @@
             <textarea id="fnotes" rows="2" placeholder="Anything we should know about your home or access..."></textarea>
           </div>
           <button class="btn-primary" onclick="submitBooking()" style="width:100%;justify-content:center;padding:16px;">
-            📅 Confirm Booking
+            Request Service →
           </button>
         </div>
       </div>
@@ -1067,8 +996,6 @@
   // ===== SERVICE SELECTION =====
   let selectedServices = [];
   let bundleSelected = false;
-  let selectedDate = null;
-  let selectedTime = null;
 
   function toggleService(card) {
     if (bundleSelected) {
@@ -1145,111 +1072,46 @@
     updateSelectionBar();
   }
 
-  // ===== CALENDAR =====
-  // Available days: Tue(2), Wed(3), Thu(4), Sat(6)
-  const availableDays = [2, 3, 4, 6];
-  let currentYear, currentMonth;
+  // ===== WEEK PICKER =====
+  let selectedWeek = null;
 
-  function initCalendar() {
-    const now = new Date();
-    currentYear = now.getFullYear();
-    currentMonth = now.getMonth();
-    // Advance to next month if needed (show April 2025 as first available)
-    renderCalendar();
-  }
-
-  function changeMonth(dir) {
-    currentMonth += dir;
-    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-    renderCalendar();
-  }
-
-  function renderCalendar() {
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    document.getElementById('calMonth').textContent = months[currentMonth] + ' ' + currentYear;
-
-    const grid = document.getElementById('calGrid');
-    grid.innerHTML = '';
-
+  function initWeekPicker() {
+    const list = document.getElementById('weekList');
     const today = new Date();
     today.setHours(0,0,0,0);
 
-    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    // Start from the Monday of next week
+    const dayOfWeek = today.getDay(); // 0=Sun
+    const daysUntilNextMonday = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
+    const startMonday = new Date(today);
+    startMonday.setDate(today.getDate() + daysUntilNextMonday);
 
-    // Empty cells
-    for (let i = 0; i < firstDay; i++) {
-      const cell = document.createElement('div');
-      cell.className = 'cal-cell empty';
-      grid.appendChild(cell);
-    }
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-    for (let d = 1; d <= daysInMonth; d++) {
-      const cell = document.createElement('div');
-      const date = new Date(currentYear, currentMonth, d);
-      const dayOfWeek = date.getDay();
-      const isPast = date < today;
+    for (let i = 0; i < 8; i++) {
+      const monday = new Date(startMonday);
+      monday.setDate(startMonday.getDate() + i * 7);
+      const saturday = new Date(monday);
+      saturday.setDate(monday.getDate() + 5);
 
-      if (isPast) {
-        cell.className = 'cal-cell past';
-      } else if (availableDays.includes(dayOfWeek)) {
-        cell.className = 'cal-cell available';
-        cell.onclick = () => selectDate(d, cell);
-      } else {
-        cell.className = 'cal-cell disabled';
-      }
+      const startStr = monthNames[monday.getMonth()] + ' ' + monday.getDate();
+      const endStr = monday.getMonth() === saturday.getMonth()
+        ? saturday.getDate()
+        : monthNames[saturday.getMonth()] + ' ' + saturday.getDate();
+      const label = 'Week of ' + startStr + ' – ' + endStr;
 
-      // Restore selected state
-      if (selectedDate && selectedDate.d === d && selectedDate.m === currentMonth && selectedDate.y === currentYear) {
-        cell.className = 'cal-cell selected-day';
-      }
-
-      cell.textContent = d;
-      grid.appendChild(cell);
-    }
-  }
-
-  function selectDate(d, cell) {
-    document.querySelectorAll('.cal-cell.selected-day').forEach(c => {
-      c.className = 'cal-cell available';
-      c.onclick = () => selectDate(parseInt(c.textContent), c);
-    });
-    cell.className = 'cal-cell selected-day';
-    selectedDate = { d, m: currentMonth, y: currentYear };
-    selectedTime = null;
-    renderTimeSlots();
-  }
-
-  function renderTimeSlots() {
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    document.getElementById('timeTitle').textContent =
-      'Available times — ' + months[selectedDate.m] + ' ' + selectedDate.d;
-
-    const slots = [
-      { time: '8:00 AM – 10:00 AM', available: true },
-      { time: '10:00 AM – 12:00 PM', available: true },
-      { time: '12:00 PM – 2:00 PM', available: false },
-      { time: '2:00 PM – 4:00 PM', available: true },
-      { time: '4:00 PM – 6:00 PM', available: true },
-    ];
-
-    const container = document.getElementById('timeSlots');
-    container.innerHTML = '';
-    slots.forEach(slot => {
       const el = document.createElement('div');
-      el.className = 'time-slot' + (slot.available ? '' : ' booked');
-      el.innerHTML = `<span class="slot-time">${slot.time}</span>
-        <span class="slot-status ${slot.available ? 'open' : 'booked-s'}">${slot.available ? 'Available' : 'Booked'}</span>`;
-      if (slot.available) {
-        el.onclick = () => {
-          document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
-          el.classList.add('selected');
-          selectedTime = slot.time;
-        };
-      }
-      container.appendChild(el);
-    });
+      el.className = 'week-option';
+      el.innerHTML = `<span class="week-label">${label}</span><span class="week-badge">Available</span>`;
+      el.onclick = () => selectWeek(el, label);
+      list.appendChild(el);
+    }
+  }
+
+  function selectWeek(el, label) {
+    document.querySelectorAll('.week-option').forEach(w => w.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedWeek = label;
   }
 
   // ===== BOOKING =====
@@ -1264,12 +1126,8 @@
       alert('Please fill in your name, phone, and address.');
       return;
     }
-    if (!selectedDate) {
-      alert('Please select a date for your service.');
-      return;
-    }
-    if (!selectedTime) {
-      alert('Please select a time window.');
+    if (!selectedWeek) {
+      alert('Please select a preferred week for your service.');
       return;
     }
     if (!bundleSelected && selectedServices.length === 0) {
@@ -1277,9 +1135,7 @@
       return;
     }
 
-    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const servicesText = bundleSelected ? 'Full Home Tune-Up ($49/mo)' : selectedServices.map(s => s.name).join(', ');
-    const dateText = months[selectedDate.m] + ' ' + selectedDate.d + ', ' + selectedDate.y;
 
     const btn = document.querySelector('[onclick="submitBooking()"]');
     btn.disabled = true;
@@ -1289,7 +1145,7 @@
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fname, lname, phone, address, notes, date: dateText, time: selectedTime, services: servicesText })
+        body: JSON.stringify({ fname, lname, phone, address, notes, week: selectedWeek, services: servicesText })
       });
       if (!res.ok) throw new Error('Server error');
     } catch (e) {
@@ -1305,8 +1161,7 @@
     const summary = document.getElementById('modalSummary');
     summary.innerHTML = `
       <div class="modal-summary-row"><span>Name</span><span>${fname} ${lname}</span></div>
-      <div class="modal-summary-row"><span>Date</span><span>${dateText}</span></div>
-      <div class="modal-summary-row"><span>Time</span><span>${selectedTime}</span></div>
+      <div class="modal-summary-row"><span>Preferred Week</span><span>${selectedWeek}</span></div>
       <div class="modal-summary-row"><span>Services</span><span style="text-align:right;max-width:260px">${servicesText}</span></div>
       <div class="modal-summary-row"><span>Payment</span><span>After service ✓</span></div>
     `;
@@ -1325,7 +1180,7 @@
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
   // Init
-  initCalendar();
+  initWeekPicker();
 </script>
 </body>
 </html>
