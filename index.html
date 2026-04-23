@@ -385,6 +385,15 @@
     font-size: 16px; color: transparent; transition: all 0.2s;
   }
   .bundle-cta.selected .bundle-check { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+  .bundle-features {
+    list-style: none; margin-top: 14px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .bundle-features li {
+    font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 300;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .bundle-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; font-size: 12px; }
 
   /* Selection summary */
   .selection-bar {
@@ -463,43 +472,6 @@
   .form-field input:focus, .form-field textarea:focus { border-color: var(--gold); }
   .form-field input::placeholder { color: rgba(255,255,255,0.25); }
 
-  /* ===== PRICING SECTION ===== */
-  .pricing-section { background: var(--cream-dark); }
-  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
-  .price-card {
-    background: var(--white); border-radius: 12px; padding: 36px;
-    position: relative; overflow: hidden;
-    border: 2px solid transparent;
-    transition: all 0.25s;
-  }
-  .price-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
-  .price-card.featured { background: var(--dark); border-color: var(--gold); }
-  .price-card.featured::before {
-    content: 'Best Value';
-    position: absolute; top: 20px; right: 20px;
-    background: var(--gold); color: var(--dark);
-    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 4px 12px; border-radius: 20px;
-  }
-  .price-card-name { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tan); margin-bottom: 12px; }
-  .price-card.featured .price-card-name { color: var(--gold); }
-  .price-main {
-    font-family: 'Playfair Display', serif;
-    font-size: 48px; font-weight: 900; color: var(--dark);
-    line-height: 1; margin-bottom: 4px;
-  }
-  .price-card.featured .price-main { color: #fff; }
-  .price-main sup { font-size: 24px; vertical-align: super; }
-  .price-main sub { font-size: 16px; vertical-align: baseline; color: var(--tan); font-family: 'DM Sans', sans-serif; font-weight: 300; }
-  .price-billing { font-size: 13px; color: #999; margin-bottom: 28px; font-weight: 300; }
-  .price-card.featured .price-billing { color: rgba(255,255,255,0.4); }
-  .price-items { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
-  .price-items li {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 14px; font-weight: 400; color: #555;
-  }
-  .price-card.featured .price-items li { color: rgba(255,255,255,0.7); }
-  .price-items li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
 
   /* ===== FOOTER ===== */
   footer {
@@ -591,7 +563,6 @@
     .hero-card { display: none; }
     .why-grid { grid-template-columns: 1fr; }
     .schedule-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: 1fr; }
     nav { padding: 0 20px; }
     .nav-links { display: none; }
     section { padding: 60px 20px; }
@@ -609,7 +580,6 @@
   <div class="nav-links">
     <a href="#services">Services</a>
     <a href="#why">Why ORDO</a>
-    <a href="#pricing">Pricing</a>
     <a href="#schedule" class="nav-cta">Book Now</a>
   </div>
 </nav>
@@ -821,7 +791,14 @@
       <div class="bundle-left">
         <div class="bundle-tag">✦ Best Value — Annual Plan</div>
         <div class="bundle-headline">Full Home Tune-Up<br><span>$49/month</span></div>
-        <div class="bundle-detail">Billed yearly at $588 · Covers all 7 core services · Rental & multi-property discounts</div>
+        <div class="bundle-detail">Billed yearly at $588 · Retail value $863</div>
+        <ul class="bundle-features">
+          <li>All 7 core services included</li>
+          <li>Priority scheduling</li>
+          <li>Rental &amp; multi-property discounts</li>
+          <li>Annual home health check-in</li>
+          <li>Pay after each service visit — no commitment</li>
+        </ul>
       </div>
       <div class="bundle-right">
         <div class="bundle-savings">
@@ -847,52 +824,6 @@
   </div>
 </div>
 
-<!-- PRICING -->
-<section class="pricing-section" id="pricing">
-  <div class="section-inner">
-    <div class="section-label">Simple pricing</div>
-    <h2 class="section-title">Choose your plan.</h2>
-    <p class="section-subtitle">Pick individual services or get everything covered for one flat monthly rate. No contracts — pay after each service.</p>
-
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-card-name">À La Carte</div>
-        <div class="price-main"><sup>$</sup>89<sub>+</sub></div>
-        <div class="price-billing">Per service · Based on home size</div>
-        <ul class="price-items">
-          <li>Choose only what you need</li>
-          <li>No annual commitment</li>
-          <li>Book individual services anytime</li>
-          <li>Pay after service is complete</li>
-          <li>All 8 services available</li>
-        </ul>
-        <a href="#schedule" class="btn-secondary" style="width:100%;justify-content:center;padding:14px 20px;border-color:var(--mid-tan);color:var(--dark);">Browse Services ↑</a>
-      </div>
-
-      <div class="price-card featured">
-        <div class="price-card-name">Full Home Tune-Up</div>
-        <div class="price-main"><sup style="color:var(--gold)">$</sup>49<sub style="color:var(--tan)">/mo</sub></div>
-        <div class="price-billing">Billed yearly at $588 · Retail value $863</div>
-        <ul class="price-items">
-          <li>All 7 core services included</li>
-          <li>Save $165 vs. à la carte</li>
-          <li>Rental & multi-property discounts</li>
-          <li>Priority scheduling</li>
-          <li>Pay after each service visit</li>
-          <li>Annual home health check-in</li>
-        </ul>
-        <a href="#schedule" class="btn-primary" style="width:100%;justify-content:center;padding:14px 20px;">Get the Full Tune-Up →</a>
-      </div>
-    </div>
-
-    <div style="margin-top:28px;padding:20px 28px;background:var(--light-tan);border-radius:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-      <span style="font-size:22px;">📋</span>
-      <div style="font-size:14px;color:var(--olive);line-height:1.6;">
-        <strong style="color:var(--dark);">Priced right for St. Louis.</strong> Dryer vent cleaning alone averages $99–$149 locally. Water heater flushes run $110–$200. Refrigerator coil service typically $109–$175. ORDO bundles all 7 services for less than what most charge for two.
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- SCHEDULE -->
 <section class="schedule-section" id="schedule">
