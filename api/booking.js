@@ -5,9 +5,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { fname, lname, phone, address, notes, week, services } = req.body;
+  const { fname, lname, address, notes, week, services } = req.body;
 
-  if (!fname || !phone || !address || !week || !services) {
+  if (!fname || !address || !week || !services) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
@@ -16,7 +16,6 @@ module.exports = async function handler(req, res) {
   await resend.emails.send({
     from: 'ORDO Bookings <onboarding@resend.dev>',
     to: 'matthew.t.ordman@gmail.com',
-    reply_to: phone,
     subject: `New Booking Request — ${fname} ${lname}`,
     html: `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px">
@@ -25,7 +24,6 @@ module.exports = async function handler(req, res) {
         <hr style="border:none;border-top:1px solid #eee;margin:20px 0"/>
         <table style="width:100%;border-collapse:collapse;font-size:15px">
           <tr><td style="padding:8px 0;color:#666;width:120px">Name</td><td style="padding:8px 0;font-weight:600">${fname} ${lname}</td></tr>
-          <tr><td style="padding:8px 0;color:#666">Phone</td><td style="padding:8px 0"><a href="tel:${phone}">${phone}</a></td></tr>
           <tr><td style="padding:8px 0;color:#666">Address</td><td style="padding:8px 0">${address}</td></tr>
           <tr><td style="padding:8px 0;color:#666">Preferred Week</td><td style="padding:8px 0">${week}</td></tr>
           <tr><td style="padding:8px 0;color:#666">Services</td><td style="padding:8px 0">${services}</td></tr>

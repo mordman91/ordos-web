@@ -642,7 +642,6 @@
 <div class="trust-bar">
   <div class="trust-item"><span class="trust-icon">🛡️</span> Pay after service — no upfront risk</div>
   <div class="trust-item"><span class="trust-icon">🏠</span> Serving St. Louis homeowners & landlords</div>
-  <div class="trust-item"><span class="trust-icon">📞</span> (314) 924-6736 — Call or text anytime</div>
   <div class="trust-item"><span class="trust-icon">⭐</span> Rental & multi-property discounts</div>
 </div>
 
@@ -861,10 +860,6 @@
             </div>
           </div>
           <div class="form-field" style="margin-bottom:12px;">
-            <label>Phone (Call/Text)</label>
-            <input type="tel" id="fphone" placeholder="(314) 555-0100">
-          </div>
-          <div class="form-field" style="margin-bottom:12px;">
             <label>Address</label>
             <input type="text" id="faddress" placeholder="123 Main St, St. Louis, MO">
           </div>
@@ -891,9 +886,7 @@
       </div>
       <div class="footer-contact">
         <h4>Get in Touch</h4>
-        <a href="tel:3149246736">📞 (314) 924-6736</a>
         <p>📍 Serving St. Louis & Surrounding Area</p>
-        <p>💬 Call or text anytime</p>
       </div>
       <div class="footer-contact">
         <h4>Services</h4>
@@ -919,7 +912,6 @@
     <div class="modal-title">You're all set!</div>
     <div class="modal-body">We've received your booking request. Expect a call or text from us within a few hours to confirm your appointment. Remember — you pay only after the work is done.</div>
     <div class="modal-summary" id="modalSummary"></div>
-    <a href="tel:3149246736" class="btn-primary" style="width:100%;justify-content:center;padding:14px;">📞 Call (314) 924-6736</a>
   </div>
 </div>
 
@@ -1049,12 +1041,11 @@
   async function submitBooking() {
     const fname = document.getElementById('fname').value.trim();
     const lname = document.getElementById('lname').value.trim();
-    const phone = document.getElementById('fphone').value.trim();
     const address = document.getElementById('faddress').value.trim();
     const notes = document.getElementById('fnotes') ? document.getElementById('fnotes').value.trim() : '';
 
-    if (!fname || !phone || !address) {
-      alert('Please fill in your name, phone, and address.');
+    if (!fname || !address) {
+      alert('Please fill in your name and address.');
       return;
     }
     if (!selectedWeek) {
@@ -1076,13 +1067,13 @@
       const res = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fname, lname, phone, address, notes, week: selectedWeek, services: servicesText })
+        body: JSON.stringify({ fname, lname, address, notes, week: selectedWeek, services: servicesText })
       });
       if (!res.ok) throw new Error('Server error');
     } catch (e) {
       btn.disabled = false;
       btn.textContent = 'Request Service →';
-      alert('Something went wrong. Please call us directly at (314) 924-6736.');
+      alert('Something went wrong. Please try again.');
       return;
     }
 
