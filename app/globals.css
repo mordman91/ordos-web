@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+body { background-color: #F4EFE4; }
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold text-dark px-6 py-3 rounded font-semibold text-sm transition-all hover:bg-gold-light hover:-translate-y-px;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-white/20 text-white/80 px-6 py-3 rounded font-medium text-sm transition-all hover:border-white/40 hover:bg-white/5;
+  }
+  .input-dark {
+    @apply w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm placeholder:text-white/25 outline-none focus:border-gold transition-colors;
+  }
+  .input-light {
+    @apply w-full bg-white border border-cream-dark rounded-lg px-4 py-3 text-dark text-sm placeholder:text-dark/30 outline-none focus:border-gold focus:ring-1 focus:ring-gold/20 transition-colors;
+  }
+  .card-dark {
+    @apply bg-white/4 border border-gold/20 rounded-xl;
+  }
+  .label-gold {
+    @apply text-[10px] font-bold tracking-widest uppercase text-gold;
+  }
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-black leading-tight;
+  }
+}
